@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Investing AI · Transparencia (Laboratorio 13)</title>
+<style>
+:root{--pt-fondo:#fff;--pt-texto:#161616;--pt-panel:#f2f4f7;--pt-borde:#8c8c8c;--pt-acento:#800000;--pt-barra:#5a6a85}
+@media (prefers-color-scheme:dark){:root{--pt-fondo:#111418;--pt-texto:#eef0f3;--pt-panel:#1c2128;--pt-borde:#6b7280;--pt-acento:#ff9a9a;--pt-barra:#9fb3d1}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pt-fondo);color:var(--pt-texto);font-family:Calibri,Arial,sans-serif;line-height:1.45}
+a.saltar{position:absolute;left:-999px}a.saltar:focus{left:8px;top:8px;background:var(--pt-fondo);padding:.4rem}
+header,main,footer{max-width:1080px;margin:0 auto;padding:0 16px}
+header h1{margin:.8rem 0 .2rem;font-size:1.45rem}
+__ESTILOS__
+</style>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header>
+  <h1>Sistema Web Integrado Investing AI — Transparencia, explicabilidad y monitoreo</h1>
+  <p>Minería de Datos en Python (DM + Py) · FISI · UNMSM · 2026-II · Laboratorio 13 · Fernando Jose Saire Tello · Prof. Ernesto D. Cancho-Rodríguez</p>
+</header>
+<main id="contenido">
+  <div id="panel"></div>
+  <section aria-labelledby="h-cargar">
+    <h2 id="h-cargar">Cargar otro JSON del mismo contrato</h2>
+    <p><label for="archivo">Archivo <code>investing_ai_transparencia.json</code> de su grupo:</label> <input id="archivo" type="file" accept="application/json,.json"></p>
+    <p id="estado-carga" role="status"></p>
+  </section>
+</main>
+<footer><p>Datos: Yahoo Finance (cierre del 19-nov-2026, 28 activos) y modelos del Tema 13. Material educativo; no es asesoría de inversión.</p></footer>
+<script>
+__JS__
+</script>
+<script>
+const DATOS = __DATA__;
+const panel = document.getElementById("panel");
+PanelTransparencia.pintar(panel, DATOS);
+document.getElementById("archivo").addEventListener("change", (ev) => {
+  const f = ev.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    const estado = document.getElementById("estado-carga");
+    try { estado.textContent = PanelTransparencia.pintar(panel, JSON.parse(r.result)) ? "Archivo cargado: " + f.name : "El archivo no cumple el contrato."; }
+    catch (e) { estado.textContent = "El archivo no es un JSON válido: " + e.message; }
+  };
+  r.readAsText(f);
+});
+</script>
+</body>
+</html>
